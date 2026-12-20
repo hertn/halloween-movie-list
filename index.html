@@ -102,7 +102,7 @@ footer.wrap{border-top:1px solid var(--line);margin-top:40px;padding-top:28px;pa
     <img src="icon.svg" width="88" height="88" alt="">
     <h1>Hert's Halloween List</h1>
     <p class="kw">Halloween and horror movies for Stremio</p>
-    <p class="lede">A hand-picked list of <strong>162 Halloween and horror movies for Stremio</strong>: Hitchcock, slashers, the supernatural, twist thrillers, monsters and zombies, horror comedy and family-friendly spooky films. Everything from 2006 and earlier.</p>
+    <p class="lede">162 films picked by hand: Hitchcock, slashers, the supernatural, twist thrillers, monsters and zombies, horror comedy and family-friendly frights, and more.</p>
     <div class="cta">
       <a class="btn primary" id="install" href="stremio://hertn.github.io/halloween-movie-list/manifest.json">Install in Stremio</a>
       <a class="btn" id="web" href="https://web.stremio.com/#/addons?addon=https%3A%2F%2Fhertn.github.io%2Fhalloween-movie-list%2Fmanifest.json" target="_blank" rel="noopener">Install in Stremio Web</a>
@@ -149,7 +149,7 @@ footer.wrap{border-top:1px solid var(--line);margin-top:40px;padding-top:28px;pa
     let cat = cats[0], genre = genresOf(cat)[0], metas = [], shown = 0;
     const render = async () => {
       box.innerHTML = `<section>
-        ${cats.length > 1 ? `<div class="chips" role="group" aria-label="Service">${cats.map((c, i) => `<button class="chip" data-cat="${i}" aria-pressed="${c === cat}">${esc(c.name)}</button>`).join('')}</div>` : ''}
+        ${cats.length > 1 ? `<div class="chips" role="group" aria-label="Service">${cats.map((c, i) => `<button class="chip" data-cat="${i}" aria-pressed="${c === cat}">${esc(c.type === 'movie' && cats.some((x) => x.type === 'series') ? c.name + ' films' : c.name)}</button>`).join('')}</div>` : ''}
         <div class="chips" role="group" aria-label="Genre">${genresOf(cat).map(g => `<button class="chip" data-genre="${esc(g)}" aria-pressed="${g === genre}">${esc(g)}</button>`).join('')}</div>
         <h2>${esc(cats.length > 1 ? cat.name + ': ' + genre : genre)}<span class="count" id="cnt"></span></h2>
         <ul class="grid" id="g"></ul><button class="btn more" id="more" hidden>Show more</button></section>`;
